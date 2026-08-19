@@ -1,0 +1,81 @@
+1.  select dept,sum(sal) as sumsal yee group by dept;
+
+2.  select dept,count(empid) as coutnemp group by dept;
+
+3.  select dept,Avg(sal) as avg(sal) e group by dept;
+
+4.  select dept,max(sal) from Employee group by dept; 
+
+5.  select dept,min(sal) from Employee group by dept;
+
+6.  select gender,count(empid) from Employee group by gender;
+
+7.  select gender,AVG(sal) from Employee group by gender;
+
+8.  select job,count(empid) from Employee group by job;
+
+9.  select dept,job,sum(sal) from Employee group by dept,job;
+
+10. select city,count(*) from employee group by city;
+
+11. select dept,count(*) from Employee group by dept having count(*) > 5; 
+
+12. select dept,avg(sal) from Employee group by dept having avg(sal) > 50000;
+
+13.  select job,max(sal) from Employee group by job having max(sal) > 50000;
+
+14. select city,count(*) from employee group by city having count(*) > 3;
+
+15.  select gender,sum(sal) from Employee group by gender having sum(sal) > 200000;
+
+16.  select dept,min(sal) from Employee group by dept having min(sal) > 30000;
+
+17.  select job,count(*) from Employee group by job having count(*) >= 2;
+
+18.  select dept,sum(sal) from employee group by dept having sum(sal) > 300000;
+
+19.   select city,avg(age) from Employee group by city having avg(age) > 30;
+
+20.  select dept,max(sal) from employee group by dept having max(sal) < 70000;
+
+21.  select * from employee order by sal;
+
+22. select * from employee order by sal desc;
+
+23.  select * from employee order by dept;
+
+24. select * from employee order by dept, sal desc;
+
+25. select * from employee order by city,ename;
+
+26. select * from employee order by age;
+
+27. select * from employee order by age desc;
+
+28. select * from employee order by gender,sal desc;
+
+29. select * from employee order by job,dept,sal;
+
+30. select * from employee order by dept,job,ename;
+
+31. select dept,sum(sal) as Total from employee group by dept order by Total desc;
+
+32. select department,count(*) as count from employee group by dept having count > 3 order by count desc;
+
+33. select job,avg(sal) as avg  from employee group by job having avg(sal) > 45000 order by
+avg;
+
+34. select city,count(*) as cc from employee group by city having cc > 2 order by cc;
+
+35. select dept,max(sal) as maxsal from employee group by dept having maxsal > 60000 order by maxsal asc;
+
+36. select gender,sum(sal) as sum from employee group by gender having sum > 100000 order by sum;
+
+37. select dept,count(*) as c from employee group by dept having s >= 4 order by dept;
+
+38. select dept,avg(sal) as avg from Employee group by dept having avg > 50000 order by dept,avg desc;
+
+39. select job,min(sal) as min  from employee group by job having min > 25000 order by
+min;
+
+40. select city,count(*) as cc from employee group by city having cc > 1 order by cc desc;

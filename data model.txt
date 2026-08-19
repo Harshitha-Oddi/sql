@@ -1,0 +1,808 @@
+data model :
+------------
+data model is way of orgnaizing the data and representing the data,
+how to store data, how to manipulate the data into dbms.
+types od data models:
+---------------------
+1)hierarchical data model:
+--------------------------
+the org data into a tree like structure(parent and child)
+in this data model every child contain only one parent.
+every parent can have multiple childs.
+in that model easy retrive and maintain the data.
+in that above model not comfortable for maintain complex relationships.
+
+ex: institute---course---students
+
+2) network data model:
+----------------------
+the data is organised into a nodes(entities) and edged( relationships)
+in that model to maintain many to many one parent contain many childs.
+it flexible for compare to hierarchical model.
+ex: one student can take multiple course.
+---
+each course learn multiple students.
+
+3) object oriented model:
+------------------------
+all data represented at objects.
+every object can have 2 things.
+properties and behaviors.
+
+ex:
+
+4) relational data model:
+-------------------------
+the data is stored into a table with columns(fields) and rows(records)
+
+ex: student:sid,sname..etc
+
+datamodel levels:
+-----------------
+1)conceptual level
+2)logical level
+3)physical level
+ 
+
+introduction of SQL:
+-------------------
+sql stands for structure query language.
+it is used to communicate with databases such as MySQL, oracle, postgresql using sql language:
+to create and delete structure in database
+to insert, update and delete data.
+easy to retrieve the data into a database.
+to provide the control access.
+
+sql language is divided into different categories:
+---------------------------------------------------
+1)DDL:
+-------
+stands for data definition language. it used create and manipulate database. such as tables,views,database and schema
+             create
+             drop
+             alter
+             truncate
+             rename
+2)DML
+------
+stands for data manipulation language.it is used to add, update and delete the data.
+            insert
+            update
+            delete
+3)DQL:
+------
+stands for data query language.it is used to retrieve the data.
+            select
+4)DCL:
+------
+stands for data control language.it is used to provide control access for database
+              grant
+              revoke
+5)TCL:
+------
+stands for transaction control language. it is used to transactions.
+ 
+    commit
+    rollback
+    savepoint
+
+
+data types in sql:
+------------------
+1)numeric datatype
+-----------------
+tinyint----it store very small amount of data
+smallint----
+mediumint---
+int----
+bigint----
+float----
+decimal(p,s)----(3,2)
+(total no.of digits before decimal point, total no.of digits after decimal points)
+boolean-----true or 1/false or 0
+
+2)string datatypes
+------------------
+char()------it contains fixed length--char(20);
+varchar()-- it contains variable length---varchar(20);
+text----
+enum----it is select only one value in a predefine list.
+course enum('java','python','da'):
+
+3)date and time datatype:
+-------------------------
+date ---- 'yyyy-mm-dd'
+time-----'hr-min-sec'
+datetime---'yyyy-mm-dd hr-min-sec'
+timestamp---current time.
+
+
+constraints:
+------------
+constraints are used to rules applied in table columns. the main purpose of constraints used to data consistency, data integrity, data accuracy.
+1)unique
+2)not null
+3)primary key
+4)foreign key
+5)check
+6)default
+
+
+unique:
+-------
+ensure all the values are unique in a column.
+ex:std_id
+
+not null:
+---------
+every column must be a contain a value.
+ex:names
+
+primary key:
+------------
+combination of not null and unique.
+ex:adhaar_id
+
+foreign key:
+------------
+it is used to maintain the relationship b/w tables.
+ex:customer,menu
+
+check:
+------
+the column values must be contains to above mention the range of value.
+ex:age,marks
+
+default:
+---------
+if in case no insert any data in that column in that time automatically to insert default value.
+ex:address
+
+
+
+DDL commands:
+-------------
+create:
+-------
+create table table_name(col1 datatype name,col2 datatype name...........);
+id
+name
+address
+age
+
+
+create table employee(id int,name varchar(20),address varchar(20),age int);
+
+
+create database da22;
+show databases;
+show tables;
+use database name;
+create table employee(id int,name varchar(20),address varchar(20),age int);
+show tables;
+desc table_name;//show the structure of particular table.
+describe table_name;
+
+show create table tablename (full table constraints)
+
+alter:
+------
+add column:
+-----------
+alter table table_name add column salary decimal(10,2);
+alter table table_name add column salary decimal(10,2),phonenum varchar(20);
+
+remove:
+-------
+alter table table_name drop column colname,drop column colname......;
+
+rename column:
+--------------
+alter table table_name rename column old_colname to new_name;
+
+modify datatype:
+----------------
+alter table table_name modify colname update datatype;
+
+drop:
+-----
+drop table table_name;
+
+rename:
+------
+rename table old to new_name;
+
+
+employee:
+---------
+id,name,address,age,phonenum
+
+create table employee(id int primary key,
+                      name varchar(20) not null,
+                      address varchar(20) default 'hyd',
+                      age int check (age>0 and age<120),
+                      phonenum bigint unique);
+
+create table dept(did int,dname varchar(20),
+                  foreign key(did) references employee(id);
+
+
+
+add constraints with existing table:
+------------------------------------
+create table emp(id int,age int, name varchar(20), address varchar(20),dpid int, phonenum bigint);
+
+ alter table emp add constraint pk_id primary key(id);
+alter table emp drop primary key ;
+
+unique:
+--------
+alter table emp add constraint uk_ph unique(phonenum);
+alter table emp drop constraint uk_ph;
+
+
+check:
+-------
+alter table emp add constraint chk_age check(age>18);
+alter table emp drop constraint chk_age;
+
+not null:
+----------
+alter table emp modify name varchar(20) not null;
+alter table emp modify name varchar(20) null;
+
+default:
+---------
+alter table emp modify address varchar(20) default "hyd";
+alter table emp modify address varchar(20);
+
+
+create table dep(id int,age int, name varchar(20), address varchar(20),location varchar(20), phonenum bigint);
+
+ procedural integrity constraints:
+------------------------------------
+referential integrity constraints:
+------------------------------------
+to ensure using the foreign key constraints.
+entity intergrity constraints:
+---------------------------------------
+primary key
+
+domain integrity constraints:
+-------------------------------
+using unique.
+
+
+
+
+
+
+DML COMMANDS:
+-----------------
+dml stands data manipulation language.
+the main purpose to dml commands is used to insert or manipulate data into a tables,views....etc.
+insert
+update
+delete
+
+
+insert:
+----------------------------------
+1st way
+----------
+insert into emp values(101,20,'harshitha','kur',202,9876543201);
+
+2nd way
+------------
+insert into emp(id,age,name,address,dpid,phonenum)values(102,22,'harsh','hyd',203,9807987865);
+
+3rd way:
+----------------
+insert into emp(id,name,age)values(103,'sam',20);
+
+4th way:
+-----------
+insert into emp(id,age,name,address,dpid,phonenum)values(104,24,'harsh','hyd',204,980798989),(105,26,'harshr','hyd',205,980798909);
+
+
+DQL commands:
+--------------
+data query language, it is used to retrieve data into tables,views,....etc.
+select * from table_name;
+------------------------------------------------------------------------------------------------------------------------
+
+create table new_table like old_table;
+create table employee like emp;
+insert into employee select * from emp;
+
+auto increment:-
+------------------
+it is the feature of MySQL. it is automatically  generate the number when we are insert the new row/record
+
+create table student(id int primary key auto_increment, name varchar(20),Age int);
+ 
+insert into student(name, Age)values("sam",20),("ram",25),("Geetha",30);
+  
+
+create table student2 like student;
+insert into student2 select *from student;
+
+to retireve few columns in a table:
+----------------------------------------
+select name,age from student;
+
+
+where clause:
+-------------
+where clause is used to filter the record/row in a table based on codition. 
+
+
+
+
+opertors:
+----------
+arithematic operator:-
+--------------------------
++,-,*,/,%
+
+select name,age,age+10 from student2;
+
+
+relational/comparsion operator:-
+-----------------------------------
+=,==,>,<,>=,<=,!= or <>
+
+logical operator:-
+---------------------
+and,or,not
+
+bitwise operator:-
+-----------------
+&,|,^,<<,>>
+
+
+where clause ex:-
+----------------------------------------------
+select *from student where age>=30;
+select name,age from student where age =25 or age= 30;
+select * from student where age!=25;
+select age as ag from student;
+
+
+alias name:-
+--------------
+alias name is used to customize the name for a columns used using "as"
+select name ,age,age-10 as from student;
+------------------------------------------------------------------------------------------------------------------------
+special operators(predicates):-
+--------------------------------
+it is a condition.
+these operator mainly used to range of comparsion.
+--------------------------------------------------------------------------------------
+1) between:-
+---------------
+to retrieve the values between range(10 to 20)
+value >=10 and value<=20;
+value between 10 and 20;
+value not between 10 and 20;
+-------------------------------------------------------------------------
+2) in:-
+---------------------
+val = 10 or val =20
+val in 10,20;
+val not in (10,20);
+----------------------------------------------
+3) is null:-
+-------------
+it returns the null value rows.
+name is null;
+name not is null;
+-------------------------------------------
+4) like:-
+-------------
+it is used to pattern matching so it contains 2 wildcards.
+1) _(underscore):
+-------------------
+it is respent the single character,like operator only perform on varchar
+name like'____';
+2)%:
+----------
+it is indicate 0 or more character
+name like 'a%';
+name like '%a%';
+name like '%a_';
+name like '%h';
+name not like '%h%';
+name not like'a%';
+
+isnull():
+-------------
+salary:
+-------
+200000
+null
+400000
+null
+3000
+
+select salary isnull(salary) from emp;
+salary:
+-------------
+0
+1
+0
+1
+0
+
+ifnull:-
+-----------
+select salary ifnull(salary,1000)from emp;
+
+salary:
+---------
+20000
+1000
+40000
+1000
+3000
+-------------------------------------------------------------------------------------------------------------------
+
+update:-
+---------------------------------
+update command mainly usedto manipulate data
+update table_name set updatecondition;
+update table_name set updatecondition where condition;
+
+delete:-
+--------------------------------------
+delete command is used to remove all data or particular data.
+
+syntax:
+-----------
+delete from table_name://total data
+delete from tablename where condition;
+
+
+ex:
+delete from student where name='ram';
+update student set age = age+10;
+
+truncate:-
+---------
+
+
+------------------------------------------------------------------------------------------------------------------------
+Limit :
+------------
+limit is used to restrict the reterive rows.
+syntax:
+select *from product limit no.of rows;
+select *from product limit 5;
+
+aggregate functions:-
+-----------------------
+The main purpose of aggregate functions is used to perform mathematical calculation in multiple rows and return a single value.
+
+count(*);
+it return as no.of rows count value.
+select count(*) as total_count from product;
+
+sum(column name);
+it return sum of all the values in col
+select sum(quantity) from product;
+
+avg(column name);
+it return avg of all value in col
+select avg(quantity) from product;
+
+max(column name);
+return a max value in a col
+select max(price) from product;
+
+min(column name);
+return a min value in a col
+select min(price) from product;
+
+
+Group BY:
+-------------
+to  divide the data into a group of same values.
+select category from product group by category;
+
+
+select category ,count(*) from product
+group by category; 
+
+select category, sum(quantity) from produc group by category;
+
+select category, avg(quantity) from product
+group by category;
+
+select product_name, max(price) from product
+group by product_name;
+
+select category, min(price) from product
+group by category;
+
+----------------------------------------------------------------------------------------------------------
+
+how to add new column in existing table at particular place ?
+ 
+create table student(id int ,name varchar(20),age int);
+
+alter table student add column email varchar(50) first;
+
+alter table student add column DOB date after name;
+
+alter table student modify name  varchar(20) after id;
+alter table student modify name varchar(20) after age, modify id int after email; 
+
+-----------------------------------------------------------------------------------------------------------------------
+
+Having Cluse:
+-------------
+the having cluse is used to filter the groups.
+the having cluse is used to condition for aggregate function.
+having cluse always written into a after group by.
+
+find the dept whose dept students is greater 10?
+--------------------------------------------------
+select dept, count(*) as tcount from student group by dept having tcount>10;
+
+
+to find the max price of each category and to retrieve only which category max price is greater than 50000.
+
+select category, max(price) from product group by category having max(price)>50000;
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+Order by:
+---------
+
+order by cluse is used to sort value based on column
+
+syntax:-
+----------
+asc: it is represent ascending order.
+desc: it is represent decending order.
+
+the default nature order by cluse is ascending order.
+select * from product order by price;
+select * from product order by price desc;
+-------------------------------------------------
+
+find the each category count and to retrieve categories is ascending order?
+select category, count(*) from product group by category order by count(*) asc;
+
+---------------------------------------------------------------------------------------------------------------------
+ writing order:
+--------------
+where
+group by
+having
+order by
+limit
+
+
+
+distinct:
+----------
+it is used to remove the duplicates or find the unique data.
+syntax:
+select distinct city from product;
+-----------------------------------------------------------------------------------------------------------------------
+day-9:
+----------
+Numeric Functions in sql:
+-------------------------
+round();
+-----------
+it return a round of value at specified no.of decimal places.
+syntax: select round(123.456,2) 
+round(123.456,2);123.45
+round(1540.785,1);//1540.8
+
+sqrt():-
+---------
+it return a sqrt of value 
+select sqrt(4);
+
+power():
+--------
+select power(3,2);
+
+mod():
+-------
+select mod(10,3);
+
+abs():             #absloute value
+------
+select abs(-123);
+
+sign():
+-----------
+it return 0(0) or 1(+ve) or -1(-ve)
+
+select sign(90);
+
+ceil:
+-------
+return nearest greater value.
+
+floor:-
+--------
+return nearest lower value.
+
+rand:
+-----
+return random decimal values b/w 0 and 1.
+
+greatest:
+------------
+return a max value in give values.
+
+least:
+----------
+return min value in given values.
+
+string functions:
+------------------
+upper():
+----------
+convert all characters into uppercase
+
+lower():
+---------
+convert all character into a lowercase
+
+length():
+-----------
+return a length of given string.
+
+char_length():
+---------------
+return total count of character into given string. 
+
+substring:
+----------
+extract the particular range of string.
+
+ex: mysql developer
+ 
+left:
+-----
+return particular range of character into left side;
+
+right:
+------
+return particular range of character into right side;
+
+concat():
+----------
+combine the two or more string.
+
+concat_ws():
+-------------
+it is used to combin the to or more strings with using separator.
+
+replace:
+----------
+it is used to replace the old string to new string.
+
+trim():
+-----
+it remove first and last spaces.
+
+lpad:
+-------
+to add the character at left side to reach length of string.
+
+lpad('mysql',10,'*')
+
+rpad:
+------
+to add the character at right side to reach length of string.
+
+rpad('mysql',10,'*');
+
+locate():
+--------
+return a locate value in a string.
+locate('a','apple'); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
